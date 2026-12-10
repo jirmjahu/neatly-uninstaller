@@ -1,0 +1,58 @@
+<UserControl x:Class="Neatly.Uninstaller.App.Views.ApplicationDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="340">
+
+    <UserControl.Style>
+        <Style TargetType="UserControl">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedApplication}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Style>
+
+    <Border Padding="20"
+            CornerRadius="10"
+            Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource Border}"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.4" />
+        </Border.Effect>
+
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedApplication.Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource Muted}" Text="{Binding SelectedApplication.Publisher}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Close"
+                        VerticalAlignment="Top"
+                        Foreground="{DynamicResource TextMuted}"
+                        Command="{Binding CloseDetailsCommand}" />
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource Border}" Margin="0,18" />
+
+            <TextBlock Style="{StaticResource Muted}" Text="Version" />
+            <TextBlock Text="{Binding SelectedApplication.Version, TargetNullValue=–}" Margin="0,2,0,14" />
+
+            <TextBlock Style="{StaticResource Muted}" Text="Location" />
+            <TextBlock Text="{Binding SelectedApplication.InstallLocation, TargetNullValue=–}" TextWrapping="Wrap" Margin="0,2,0,14" />
+
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource AccentButton}" Content="Uninstall" FontWeight="Bold" Padding="18,8" Margin="0,0,8,0" />
+                <Button Content="Open folder" Command="{Binding OpenFolderCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
