@@ -3,6 +3,5 @@
     <Project Path="src/Neatly.Uninstaller.App/Neatly.Uninstaller.App.csproj" />
     <Project Path="src/Neatly.Uninstaller.Core/Neatly.Uninstaller.Core.csproj" />
     <Project Path="src/Neatly.Uninstaller.Win32/Neatly.Uninstaller.Win32.csproj" />
-    <Project Path="src/Neatly.Uninstaller.Windows/Neatly.Uninstaller.Windows.csproj" />
   </Folder>
 </Solution>

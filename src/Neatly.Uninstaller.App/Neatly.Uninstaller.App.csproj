@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Neatly.Uninstaller.Core\Neatly.Uninstaller.Core.csproj" />
-    <ProjectReference Include="..\Neatly.Uninstaller.Windows\Neatly.Uninstaller.Windows.csproj" />
+    <ProjectReference Include="..\Neatly.Uninstaller.Win32\Neatly.Uninstaller.Win32.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
