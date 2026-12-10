@@ -11,7 +11,7 @@ public sealed class RegistryApplicationScanner : IApplicationScanner
         @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
     ];
 
-    public List<InstalledApplication> Scan()
+    public IReadOnlyList<InstalledApplication> Scan()
     {
         var applications = new List<InstalledApplication>();
 
