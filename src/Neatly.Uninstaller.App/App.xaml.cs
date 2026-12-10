@@ -1,4 +1,5 @@
 using System.Windows;
+using Neatly.Uninstaller.App.Helpers;
 using Neatly.Uninstaller.App.Themes;
 using Neatly.Uninstaller.App.ViewModels;
 using Neatly.Uninstaller.Win32.Applications;
@@ -11,7 +12,11 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        new ThemeManager(Resources).Set(Theme.Dark);
-        new MainWindow(new MainViewModel(new RegistryApplicationScanner())).Show();
+        var theme = Theme.Dark;
+        new ThemeManager(Resources).Set(theme);
+
+        var window = new MainWindow(new MainViewModel(new RegistryApplicationScanner()));
+        TitleBar.SetDarkMode(window, theme == Theme.Dark);
+        window.Show();
     }
 }
